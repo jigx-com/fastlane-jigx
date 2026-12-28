@@ -27,6 +27,14 @@ describe FastlaneCore do
       end
     end
 
+    context 'with an empty file' do
+      it 'returns nil from fetch_info_plist_with_rubyzip' do
+        Tempfile.create(['empty', '.ipa']) do |file|
+          expect(described_class.fetch_info_plist_with_rubyzip(file.path)).to be_nil
+        end
+      end
+    end
+
     context 'with fetch_info_plist_with_unzip' do
       unless FastlaneCore::Helper.windows?
         before(:each) do
