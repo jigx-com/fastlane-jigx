@@ -4,6 +4,8 @@ module MockAPI
   class DeveloperPortalServer < Sinatra::Base
     set :dump_errors, true
     set :show_exceptions, false
+    # Sinatra 4.1+ rejects the real Apple hosts that WebMock routes here
+    set :host_authorization, { permitted_hosts: [] }
 
     before do
       if request.post?

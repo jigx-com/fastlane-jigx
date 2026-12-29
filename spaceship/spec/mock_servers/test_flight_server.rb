@@ -5,6 +5,8 @@ module MockAPI
     # put errors in stdout instead of returning HTML
     set :dump_errors, true
     set :show_exceptions, false
+    # Sinatra 4.1+ rejects the real Apple hosts that WebMock routes here
+    set :host_authorization, { permitted_hosts: [] }
 
     before do
       content_type(:json)
