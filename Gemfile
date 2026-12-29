@@ -44,7 +44,7 @@ gem "rubocop-performance"
 # A RuboCop extension focused on enforcing tools.
 gem "rubocop-require_tools"
 # Used to mock servers.
-gem "sinatra", [">= 2.2.3", "< 3.0"]
+gem "sinatra", "~> 4.1"
 # A library for stubbing and setting expectations on HTTP requests.
 gem "webmock", "~> 3.18"
 # Needed for running xcode-install related tests.
@@ -52,7 +52,7 @@ gem "xcode-install", ">= 2.6.7"
 # Used for xcov's parameters generation: https://github.com/fastlane/fastlane/pull/12416
 gem "xcov", "~> 1.4.1"
 # A documentation generation tool for Ruby.
-gem "yard", "~> 0.9.11"
+gem "yard", ">= 0.9.44", "< 1.0"
 
 gemspec(path: ".")
 
